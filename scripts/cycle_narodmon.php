@@ -23,7 +23,7 @@ $narodmon = new app_narodmon();
 $checked_time=0;
 while(1) 
 {
-   echo date("H:i:s") . " running " . basename(__FILE__) . "\n";
+   echo date("H:i:s") . ' ' . sprintf($narodmon->t('APP_NARODMON_LOG_RUNNING', 'running %s'), basename(__FILE__)) . "\n";
    if (time()-$checked_time>10) {
     $checked_time=time();   
     setGlobal((str_replace('.php', '', basename(__FILE__))).'Run', time());
@@ -39,6 +39,6 @@ while(1)
    sleep(1);
 }
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($narodmon->t('APP_NARODMON_LOG_UNEXPECTED_CLOSE', 'Unexpected close of cycle: %s'), basename(__FILE__)));
 
 ?>
